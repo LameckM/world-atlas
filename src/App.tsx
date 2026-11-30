@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { AFRICA_COUNTRIES, AFRICA_REGIONS } from './data/africa'
+import AfricaMap from './features/explore/AfricaMap'
+import type { Country } from './types/country'
 import './App.css'
 
 type Page = 'Overview' | 'Explore' | 'Learn' | 'Recall' | 'Challenges' | 'Progress'
@@ -18,6 +20,7 @@ const regions = AFRICA_REGIONS.map(region => ({
 function App() {
   const [page, setPage] = useState<Page>('Overview')
   const [filter, setFilter] = useState('All regions')
+  const [selectedCountry, setSelectedCountry] = useState<Country | null>(null)
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -36,6 +39,39 @@ function App() {
       <main className="main-content">
         <header className="topbar"><div className="breadcrumb"><span>Workspace</span><b>/</b><strong>{page}</strong></div><div className="topbar-right"><i className="status-dot" /> YOUR PERSONAL ATLAS <button className="help-button" type="button" aria-label="Help">?</button></div></header>
         <div className="page-wrap">
+          {page === 'Explore' ? (
+            <section className="explore-page">
+              <div className="explore-heading">
+                <div><span className="section-kicker">CONTINENT 01 · 54 COUNTRIES</span><h1>Explore <em>Africa.</em></h1><p className="welcome-copy">Select any country on the map to discover its capital and learn where it belongs.</p></div>
+                <button className="back-button" type="button" onClick={() => setPage('Overview')}>← Overview</button>
+              </div>
+              <div className="explore-layout">
+                <div className="explore-map-column">
+                  <div className="map-title-row"><div><span className="panel-overline">INTERACTIVE ATLAS</span><h2>Countries of Africa</h2></div><span className="map-count">54 COUNTRIES</span></div>
+                  <AfricaMap selectedCountryId={selectedCountry?.id ?? null} onSelectCountry={setSelectedCountry} />
+                </div>
+                <aside className="country-detail">
+                  {selectedCountry ? (
+                    <>
+                      <span className="panel-overline">COUNTRY PROFILE</span>
+                      <div className="country-code">{selectedCountry.iso2}</div>
+                      <h2>{selectedCountry.name}</h2>
+                      <p className="country-official">{selectedCountry.officialName}</p>
+                      <div className="detail-divider" />
+                      <div className="detail-field"><span>CAPITAL CITY</span><strong>{selectedCountry.capital}</strong></div>
+                      <div className="detail-field"><span>REGION</span><strong>{AFRICA_REGIONS.find(region => region.id === selectedCountry.region)?.name}</strong></div>
+                      {selectedCountry.capitalNote && <p className="capital-note">{selectedCountry.capitalNote}</p>}
+                      <button className="clear-selection" type="button" onClick={() => setSelectedCountry(null)}>Clear selection</button>
+                    </>
+                  ) : (
+                    <div className="country-empty"><span className="empty-globe">◎</span><h3>Choose a country</h3><p>Click any country on the map to reveal its name, capital and region.</p><span className="empty-count">54 COUNTRIES TO DISCOVER</span></div>
+                  )}
+                </aside>
+              </div>
+              <div className="explore-footnote">Map boundaries are simplified for learning and may not represent every territorial dispute.</div>
+            </section>
+          ) : (
+          <>
           <section className="welcome-row">
             <div><div className="eyebrow"><i /> YOUR GEOGRAPHY JOURNEY</div><h1>Explore the world.<br /><em>Remember every country.</em></h1><p className="welcome-copy">Build your world knowledge, one region at a time. Start with the continent closest to home.</p></div>
             <div className="world-stamp"><div className="stamp-ring"><span>195</span><small>COUNTRIES</small><i>✳</i></div></div>
@@ -56,6 +92,8 @@ function App() {
             <div className="region-grid">{regions.filter(r => filter === 'All regions' || r.name === filter).map(r => <button className="region-card" key={r.name} type="button" onClick={() => setPage('Learn')}><span className={`region-symbol ${r.tone}`}>{r.letter}</span><span className="region-info"><strong>{r.name}</strong><small>{r.detail}</small></span><span className="region-count"><strong>{r.count}</strong><small>COUNTRIES</small></span><span className="region-arrow">↗</span></button>)}</div>
           </section>
           <footer className="page-footer"><span>WORLD ATLAS <b>·</b> LEARN WITH CURIOSITY</span><span>THE WORLD IS YOURS TO KNOW <i>✳</i></span></footer>
+          </>
+          )}
         </div>
       </main>
     </div>
