@@ -1,122 +1,63 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
+type Page = 'Overview' | 'Explore' | 'Learn' | 'Recall' | 'Challenges' | 'Progress'
+const pages: { name: Page; icon: string }[] = [
+  { name: 'Overview', icon: '⌂' }, { name: 'Explore', icon: '◎' }, { name: 'Learn', icon: '▤' },
+  { name: 'Recall', icon: '↗' }, { name: 'Challenges', icon: '◇' }, { name: 'Progress', icon: '▥' },
+]
+const regions = [
+  { name: 'Northern Africa', count: 6, detail: 'Mediterranean coast and Sahara', tone: 'sand', letter: 'N' },
+  { name: 'Western Africa', count: 16, detail: 'Atlantic coast and Sahel', tone: 'blue', letter: 'W' },
+  { name: 'Central Africa', count: 9, detail: 'Congo Basin and neighbours', tone: 'green', letter: 'C' },
+  { name: 'Eastern Africa', count: 18, detail: 'Horn, Great Lakes and Indian Ocean', tone: 'violet', letter: 'E' },
+  { name: 'Southern Africa', count: 5, detail: 'The southern tip of the continent', tone: 'orange', letter: 'S' },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
-
+  const [page, setPage] = useState<Page>('Overview')
+  const [filter, setFilter] = useState('All regions')
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+    <div className="app-shell">
+      <aside className="sidebar">
+        <button className="brand" onClick={() => setPage('Overview')} type="button">
+          <span className="brand-mark">W</span><span className="brand-copy"><strong>world atlas</strong><small>LEARN THE WORLD</small></span>
         </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className="sidebar-label">WORKSPACE</div>
+        <nav className="main-nav" aria-label="Main navigation">
+          {pages.map(item => <button key={item.name} type="button" onClick={() => setPage(item.name)} className={`nav-item ${page === item.name ? 'active' : ''}`}><span className="nav-icon">{item.icon}</span>{item.name}{item.name === 'Challenges' && <span className="nav-soon">SOON</span>}</button>)}
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="streak-card"><span className="streak-icon">✦</span><div><strong>Your journey</strong><p>One country at a time.</p></div></div>
+          <div className="profile-row"><div className="avatar">WA</div><div><strong>Explorer</strong><small>Learning account</small></div><span className="profile-dots">···</span></div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+      </aside>
+      <main className="main-content">
+        <header className="topbar"><div className="breadcrumb"><span>Workspace</span><b>/</b><strong>{page}</strong></div><div className="topbar-right"><i className="status-dot" /> YOUR PERSONAL ATLAS <button className="help-button" type="button" aria-label="Help">?</button></div></header>
+        <div className="page-wrap">
+          <section className="welcome-row">
+            <div><div className="eyebrow"><i /> YOUR GEOGRAPHY JOURNEY</div><h1>Explore the world.<br /><em>Remember every country.</em></h1><p className="welcome-copy">Build your world knowledge, one region at a time. Start with the continent closest to home.</p></div>
+            <div className="world-stamp"><div className="stamp-ring"><span>195</span><small>COUNTRIES</small><i>✳</i></div></div>
+          </section>
+          <section>
+            <div className="section-heading"><div><span className="section-kicker">YOUR FIRST CONTINENT</span><h2>Africa <span className="heading-count">/ 54 countries</span></h2></div><span className="active-pill"><i /> ACTIVE REGION</span></div>
+            <div className="africa-panel">
+              <div className="africa-copy"><span className="panel-overline">CONTINENT 01</span><h3>Start with<br />what's around you.</h3><p>From the Mediterranean coast to the Cape of Good Hope, get to know all 54 countries of Africa.</p><button className="primary-button" type="button" onClick={() => setPage('Explore')}>Explore Africa <span>↗</span></button></div>
+              <div className="africa-art" aria-label="Stylised map illustration of Africa"><div className="map-orbit orbit-one" /><div className="map-orbit orbit-two" />
+                <svg viewBox="0 0 300 340" role="img" aria-label="Abstract silhouette of Africa"><defs><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#d6bd8a" /><stop offset="100%" stopColor="#8f9b73" /></linearGradient></defs><path d="M91 18 126 10 157 25 179 21 196 43 222 49 235 75 260 90 250 117 268 141 246 164 239 193 217 207 210 239 191 257 182 286 161 320 144 305 137 279 119 256 108 227 88 205 76 177 58 160 48 131 34 110 45 84 54 57 73 39Z" fill="url(#land)" /><path d="m196 43 16-15 23 9 10 22-13 16-20-8Z" fill="#b7a77e" /><path d="m76 177 33 5 21 23 20 29-14 24-28-20-20-28Z" fill="#738b75" /><path d="m161 320 20-34 17-16 12 19-15 31Z" fill="#b8a47b" /><g fill="#e8dfc8"><circle cx="110" cy="95" r="3"/><circle cx="161" cy="143" r="3"/><circle cx="132" cy="188" r="3"/><circle cx="190" cy="210" r="3"/><circle cx="107" cy="230" r="3"/></g></svg>
+                <span className="map-caption">AFRICA · 01</span>
+              </div>
+              <div className="panel-footer"><span><i className="tiny-dot" /> READY TO EXPLORE</span><span>54 COUNTRIES <b>·</b> 5 REGIONS</span></div>
+            </div>
+          </section>
+          <section className="regions-section">
+            <div className="section-heading region-heading"><div><span className="section-kicker">BREAK IT DOWN</span><h2>Explore by region</h2></div><label className="region-filter"><span className="sr-only">Filter regions</span><select value={filter} onChange={e => setFilter(e.target.value)}><option>All regions</option>{regions.map(r => <option key={r.name}>{r.name}</option>)}</select></label></div>
+            <div className="region-grid">{regions.filter(r => filter === 'All regions' || r.name === filter).map(r => <button className="region-card" key={r.name} type="button" onClick={() => setPage('Learn')}><span className={`region-symbol ${r.tone}`}>{r.letter}</span><span className="region-info"><strong>{r.name}</strong><small>{r.detail}</small></span><span className="region-count"><strong>{r.count}</strong><small>COUNTRIES</small></span><span className="region-arrow">↗</span></button>)}</div>
+          </section>
+          <footer className="page-footer"><span>WORLD ATLAS <b>·</b> LEARN WITH CURIOSITY</span><span>THE WORLD IS YOURS TO KNOW <i>✳</i></span></footer>
         </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      </main>
+    </div>
   )
 }
-
 export default App
