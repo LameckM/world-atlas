@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AFRICA_COUNTRIES, AFRICA_REGIONS } from './data/africa'
 import './App.css'
 
 type Page = 'Overview' | 'Explore' | 'Learn' | 'Recall' | 'Challenges' | 'Progress'
@@ -6,13 +7,13 @@ const pages: { name: Page; icon: string }[] = [
   { name: 'Overview', icon: '⌂' }, { name: 'Explore', icon: '◎' }, { name: 'Learn', icon: '▤' },
   { name: 'Recall', icon: '↗' }, { name: 'Challenges', icon: '◇' }, { name: 'Progress', icon: '▥' },
 ]
-const regions = [
-  { name: 'Northern Africa', count: 6, detail: 'Mediterranean coast and Sahara', tone: 'sand', letter: 'N' },
-  { name: 'Western Africa', count: 16, detail: 'Atlantic coast and Sahel', tone: 'blue', letter: 'W' },
-  { name: 'Central Africa', count: 9, detail: 'Congo Basin and neighbours', tone: 'green', letter: 'C' },
-  { name: 'Eastern Africa', count: 18, detail: 'Horn, Great Lakes and Indian Ocean', tone: 'violet', letter: 'E' },
-  { name: 'Southern Africa', count: 5, detail: 'The southern tip of the continent', tone: 'orange', letter: 'S' },
-]
+const regions = AFRICA_REGIONS.map(region => ({
+  name: region.name,
+  count: region.countryCount,
+  detail: region.description,
+  tone: region.id === 'north' ? 'sand' : region.id === 'west' ? 'blue' : region.id === 'central' ? 'green' : region.id === 'east' ? 'violet' : 'orange',
+  letter: region.name[0],
+}))
 
 function App() {
   const [page, setPage] = useState<Page>('Overview')
@@ -40,14 +41,14 @@ function App() {
             <div className="world-stamp"><div className="stamp-ring"><span>195</span><small>COUNTRIES</small><i>✳</i></div></div>
           </section>
           <section>
-            <div className="section-heading"><div><span className="section-kicker">YOUR FIRST CONTINENT</span><h2>Africa <span className="heading-count">/ 54 countries</span></h2></div><span className="active-pill"><i /> ACTIVE REGION</span></div>
+            <div className="section-heading"><div><span className="section-kicker">YOUR FIRST CONTINENT</span><h2>Africa <span className="heading-count">/ {AFRICA_COUNTRIES.length} countries</span></h2></div><span className="active-pill"><i /> ACTIVE REGION</span></div>
             <div className="africa-panel">
-              <div className="africa-copy"><span className="panel-overline">CONTINENT 01</span><h3>Start with<br />what's around you.</h3><p>From the Mediterranean coast to the Cape of Good Hope, get to know all 54 countries of Africa.</p><button className="primary-button" type="button" onClick={() => setPage('Explore')}>Explore Africa <span>↗</span></button></div>
+              <div className="africa-copy"><span className="panel-overline">CONTINENT 01</span><h3>Start with<br />what's around you.</h3><p>From the Mediterranean coast to the Cape of Good Hope, get to know all {AFRICA_COUNTRIES.length} countries of Africa.</p><button className="primary-button" type="button" onClick={() => setPage('Explore')}>Explore Africa <span>↗</span></button></div>
               <div className="africa-art" aria-label="Stylised map illustration of Africa"><div className="map-orbit orbit-one" /><div className="map-orbit orbit-two" />
                 <svg viewBox="0 0 300 340" role="img" aria-label="Abstract silhouette of Africa"><defs><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#d6bd8a" /><stop offset="100%" stopColor="#8f9b73" /></linearGradient></defs><path d="M91 18 126 10 157 25 179 21 196 43 222 49 235 75 260 90 250 117 268 141 246 164 239 193 217 207 210 239 191 257 182 286 161 320 144 305 137 279 119 256 108 227 88 205 76 177 58 160 48 131 34 110 45 84 54 57 73 39Z" fill="url(#land)" /><path d="m196 43 16-15 23 9 10 22-13 16-20-8Z" fill="#b7a77e" /><path d="m76 177 33 5 21 23 20 29-14 24-28-20-20-28Z" fill="#738b75" /><path d="m161 320 20-34 17-16 12 19-15 31Z" fill="#b8a47b" /><g fill="#e8dfc8"><circle cx="110" cy="95" r="3"/><circle cx="161" cy="143" r="3"/><circle cx="132" cy="188" r="3"/><circle cx="190" cy="210" r="3"/><circle cx="107" cy="230" r="3"/></g></svg>
                 <span className="map-caption">AFRICA · 01</span>
               </div>
-              <div className="panel-footer"><span><i className="tiny-dot" /> READY TO EXPLORE</span><span>54 COUNTRIES <b>·</b> 5 REGIONS</span></div>
+              <div className="panel-footer"><span><i className="tiny-dot" /> READY TO EXPLORE</span><span>{AFRICA_COUNTRIES.length} COUNTRIES <b>·</b> {AFRICA_REGIONS.length} REGIONS</span></div>
             </div>
           </section>
           <section className="regions-section">
