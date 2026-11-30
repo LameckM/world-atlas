@@ -4,8 +4,8 @@ import { feature } from 'topojson-client'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import worldAtlasUrl from 'world-atlas/countries-50m.json?url'
-import { AFRICA_COUNTRIES } from '../data/africa'
-import type { Country } from '../types/country'
+import { AFRICA_COUNTRIES } from '../../data/africa'
+import type { Country } from '../../types/country'
 import './AfricaMap.css'
 
 type CountryFeature = Feature<Geometry, { name?: string }> & { id?: string | number }
