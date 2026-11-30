@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AFRICA_COUNTRIES, AFRICA_REGIONS } from './data/africa'
 import AfricaMap from './features/explore/AfricaMap'
+import LearnPage from './features/learning/LearnPage'
 import type { Country } from './types/country'
 import './App.css'
 
@@ -21,6 +22,7 @@ function App() {
   const [page, setPage] = useState<Page>('Overview')
   const [filter, setFilter] = useState('All regions')
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null)
+  const [learnRegion, setLearnRegion] = useState<import('./types/country').AfricanRegionId | null>(null)
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -39,7 +41,9 @@ function App() {
       <main className="main-content">
         <header className="topbar"><div className="breadcrumb"><span>Workspace</span><b>/</b><strong>{page}</strong></div><div className="topbar-right"><i className="status-dot" /> YOUR PERSONAL ATLAS <button className="help-button" type="button" aria-label="Help">?</button></div></header>
         <div className="page-wrap">
-          {page === 'Explore' ? (
+          {page === 'Learn' ? (
+            <LearnPage initialRegion={learnRegion} />
+          ) : page === 'Explore' ? (
             <section className="explore-page">
               <div className="explore-heading">
                 <div><span className="section-kicker">CONTINENT 01 · 54 COUNTRIES</span><h1>Explore <em>Africa.</em></h1><p className="welcome-copy">Select any country on the map to discover its capital and learn where it belongs.</p></div>
@@ -89,7 +93,7 @@ function App() {
           </section>
           <section className="regions-section">
             <div className="section-heading region-heading"><div><span className="section-kicker">BREAK IT DOWN</span><h2>Explore by region</h2></div><label className="region-filter"><span className="sr-only">Filter regions</span><select value={filter} onChange={e => setFilter(e.target.value)}><option>All regions</option>{regions.map(r => <option key={r.name}>{r.name}</option>)}</select></label></div>
-            <div className="region-grid">{regions.filter(r => filter === 'All regions' || r.name === filter).map(r => <button className="region-card" key={r.name} type="button" onClick={() => setPage('Learn')}><span className={`region-symbol ${r.tone}`}>{r.letter}</span><span className="region-info"><strong>{r.name}</strong><small>{r.detail}</small></span><span className="region-count"><strong>{r.count}</strong><small>COUNTRIES</small></span><span className="region-arrow">↗</span></button>)}</div>
+            <div className="region-grid">{regions.filter(r => filter === 'All regions' || r.name === filter).map(r => <button className="region-card" key={r.name} type="button" onClick={() => { setLearnRegion(AFRICA_REGIONS.find(region => region.name === r.name)?.id ?? null); setPage('Learn') }}><span className={`region-symbol ${r.tone}`}>{r.letter}</span><span className="region-info"><strong>{r.name}</strong><small>{r.detail}</small></span><span className="region-count"><strong>{r.count}</strong><small>COUNTRIES</small></span><span className="region-arrow">↗</span></button>)}</div>
           </section>
           <footer className="page-footer"><span>WORLD ATLAS <b>·</b> LEARN WITH CURIOSITY</span><span>THE WORLD IS YOURS TO KNOW <i>✳</i></span></footer>
           </>
